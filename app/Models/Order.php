@@ -7,8 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class Order extends Model
 {
     protected $fillable = [
-        'user_id', 'order_number', 'total_amount', 'status',
-        'shipping_address', 'billing_address'
+        'user_id', 'order_number', 'total', 'subtotal', 'shipping_cost', 'discount',
+        'status', 'payment_status', 'payment_method', 'shipping_address', 'billing_address',
+        'tracking_number', 'notes'
     ];
     
     // Relationships

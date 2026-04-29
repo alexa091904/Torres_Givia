@@ -30,57 +30,6 @@
             </div>
         </div>
 
-        <!-- Stats Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            <!-- Total Orders -->
-            <div class="bg-white rounded-xl shadow-lg p-6 hover-lift transition-all duration-300">
-                <div class="flex items-center justify-between mb-4">
-                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                        <i class="fas fa-shopping-bag text-2xl text-blue-600"></i>
-                    </div>
-                    <span class="text-3xl font-bold text-gray-800">{{ $totalOrders ?? 0 }}</span>
-                </div>
-                <h3 class="text-gray-600 font-medium">Total Orders</h3>
-                <p class="text-sm text-gray-400 mt-1">Lifetime orders</p>
-            </div>
-
-            <!-- Total Spent -->
-            <div class="bg-white rounded-xl shadow-lg p-6 hover-lift transition-all duration-300">
-                <div class="flex items-center justify-between mb-4">
-                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                        <i class="fas fa-dollar-sign text-2xl text-green-600"></i>
-                    </div>
-                    <span class="text-3xl font-bold text-gray-800">${{ number_format($totalSpent ?? 0, 2) }}</span>
-                </div>
-                <h3 class="text-gray-600 font-medium">Total Spent</h3>
-                <p class="text-sm text-gray-400 mt-1">All time purchases</p>
-            </div>
-
-            <!-- Pending Orders -->
-            <div class="bg-white rounded-xl shadow-lg p-6 hover-lift transition-all duration-300">
-                <div class="flex items-center justify-between mb-4">
-                    <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
-                        <i class="fas fa-clock text-2xl text-orange-600"></i>
-                    </div>
-                    <span class="text-3xl font-bold text-gray-800">{{ $pendingOrders ?? 0 }}</span>
-                </div>
-                <h3 class="text-gray-600 font-medium">Pending Orders</h3>
-                <p class="text-sm text-gray-400 mt-1">Awaiting processing</p>
-            </div>
-
-            <!-- Wishlist Items -->
-            <div class="bg-white rounded-xl shadow-lg p-6 hover-lift transition-all duration-300">
-                <div class="flex items-center justify-between mb-4">
-                    <div class="w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center">
-                        <i class="fas fa-heart text-2xl text-pink-600"></i>
-                    </div>
-                    <span class="text-3xl font-bold text-gray-800">{{ $wishlistCount ?? 0 }}</span>
-                </div>
-                <h3 class="text-gray-600 font-medium">Wishlist</h3>
-                <p class="text-sm text-gray-400 mt-1">Saved items</p>
-            </div>
-        </div>
-
         <!-- Recent Orders Section -->
         <div class="bg-white rounded-xl shadow-lg mb-8">
             <div class="p-6 border-b border-gray-200">
@@ -117,7 +66,7 @@
                                     {{ $order->created_at->format('M d, Y') }}
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-semibold">
-                                    ${{ number_format($order->total, 2) }}
+                                    ₱{{ number_format($order->total, 2) }}
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     @php
@@ -174,7 +123,7 @@
                                     <a href="{{ route('products.show', $product->id) }}" class="font-semibold text-gray-800 hover:text-purple-600">
                                         {{ $product->name }}
                                     </a>
-                                    <p class="text-sm text-gray-500">${{ number_format($product->price, 2) }}</p>
+                                    <p class="text-sm text-gray-500">₱{{ number_format($product->price, 2) }}</p>
                                 </div>
                                 <a href="{{ route('products.show', $product->id) }}" class="text-purple-600 hover:text-purple-700">
                                     <i class="fas fa-arrow-right"></i>
@@ -293,23 +242,7 @@
 @push('scripts')
 <script>
     $(document).ready(function() {
-        // Animate stats counting
-        $('.stat-number').each(function() {
-            const $this = $(this);
-            const countTo = parseInt($this.text());
-            $({ countNum: 0 }).animate({
-                countNum: countTo
-            }, {
-                duration: 2000,
-                easing: 'swing',
-                step: function() {
-                    $this.text(Math.floor(this.countNum));
-                },
-                complete: function() {
-                    $this.text(countTo);
-                }
-            });
-        });
+        // Optional: Add any dashboard-specific JS here
     });
 </script>
 @endpush

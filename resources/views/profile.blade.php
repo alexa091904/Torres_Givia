@@ -146,7 +146,7 @@
                         </div>
                         <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-4 text-white text-center">
                             <i class="fas fa-dollar-sign text-2xl mb-2"></i>
-                            <div class="text-2xl font-bold">${{ number_format($totalSpent ?? 0, 2) }}</div>
+                            <div class="text-2xl font-bold">₱{{ number_format($totalSpent ?? 0, 2) }}</div>
                             <div class="text-sm opacity-90">Total Spent</div>
                         </div>
                         <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl p-4 text-white text-center">
@@ -179,7 +179,7 @@
                                             <p class="text-sm text-gray-500">{{ $order->created_at->format('M d, Y') }}</p>
                                         </div>
                                         <div class="text-right">
-                                            <p class="font-bold text-purple-600">${{ number_format($order->total, 2) }}</p>
+                                            <p class="font-bold text-purple-600">₱{{ number_format($order->total, 2) }}</p>
                                             <span class="inline-block px-2 py-1 text-xs rounded-full bg-green-100 text-green-600">
                                                 {{ ucfirst($order->status) }}
                                             </span>

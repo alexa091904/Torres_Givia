@@ -32,7 +32,7 @@
                 </div>
                 <div class="bg-white rounded-xl shadow-md p-4 text-center">
                     <div class="text-2xl font-bold text-blue-600">
-                        ${{ number_format($orders->sum('total_amount'), 2) }}
+                        ₱{{ number_format($orders->sum('total'), 2) }}
                     </div>
                     <div class="text-sm text-gray-600">Total Spent</div>
                 </div>
@@ -98,7 +98,7 @@
                                     $iconClass = $statusIcons[$order->status] ?? 'fa-box';
                                 @endphp
                                 <div class="text-right">
-                                    <p class="text-2xl font-bold text-purple-600">${{ number_format($order->total_amount, 2) }}</p>
+                                    <p class="text-2xl font-bold text-purple-600">₱{{ number_format($order->total, 2) }}</p>
                                     <p class="text-xs text-gray-500 mt-1">
                                         <i class="fas {{ $iconClass }} mr-1"></i> {{ ucfirst($order->status) }}
                                     </p>

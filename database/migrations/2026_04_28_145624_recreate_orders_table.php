@@ -8,7 +8,9 @@ class RecreateOrdersTable extends Migration
 {
     public function up()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('orders');
+        Schema::enableForeignKeyConstraints();
         
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
@@ -31,6 +33,8 @@ class RecreateOrdersTable extends Migration
 
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('orders');
+        Schema::enableForeignKeyConstraints();
     }
 }

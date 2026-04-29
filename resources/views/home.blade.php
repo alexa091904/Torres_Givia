@@ -81,7 +81,7 @@
                         <div class="card">
                             <div class="card-body">
                                 <h5 class="card-title">{{ $product->name }}</h5>
-                                <p class="card-text">${{ number_format($product->price, 2) }}</p>
+                                <p class="card-text">₱{{ number_format($product->price, 2) }}</p>
                                 <a href="/products/{{ $product->id }}" class="btn btn-primary btn-sm">View Details</a>
                             </div>
                         </div>

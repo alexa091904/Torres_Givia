@@ -30,7 +30,7 @@
             <p class="text-muted">SKU: {{ $product->sku }}</p>
         @endif
         
-        <h2 class="text-primary mb-3">${{ number_format($product->price, 2) }}</h2>
+        <h2 class="text-primary mb-3">₱{{ number_format($product->price, 2) }}</h2>
         
         <div class="mb-4">
             <strong>Availability:</strong>
@@ -73,7 +73,7 @@
                                 @endif
                                 <div class="card-body">
                                     <h6 class="card-title">{{ $related->name }}</h6>
-                                    <p class="text-primary">${{ number_format($related->price, 2) }}</p>
+                                    <p class="text-primary">₱{{ number_format($related->price, 2) }}</p>
                                     <a href="{{ route('products.show', $related->id) }}" class="btn btn-sm btn-outline-primary">View</a>
                                 </div>
                             </div>

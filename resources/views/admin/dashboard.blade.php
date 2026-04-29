@@ -58,7 +58,7 @@
                             <tr>
                                 <td>{{ $order->order_number ?? 'N/A' }}</td>
                                 <td>{{ $order->user->name ?? 'N/A' }}</td>
-                                <td>${{ number_format($order->total_amount ?? 0, 2) }}</td>
+                                <td>${{ number_format($order->total ?? 0, 2) }}</td>
                                 <td>
                                     <span class="status-badge status-{{ $order->status ?? 'pending' }}">
                                         {{ ucfirst($order->status ?? 'Pending') }}

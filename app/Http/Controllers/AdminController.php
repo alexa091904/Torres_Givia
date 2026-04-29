@@ -14,7 +14,7 @@ class AdminController extends Controller
         $totalProducts = Product::count();
         $totalOrders = Order::count();
         $totalUsers = User::count();
-        $totalRevenue = Order::sum('total_amount');
+        $totalRevenue = Order::sum('total');
         $recentOrders = Order::with('user')->latest()->take(5)->get();
         $lowStockProducts = Product::where('stock', '<', 10)->get();
 

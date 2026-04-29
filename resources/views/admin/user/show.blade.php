@@ -131,7 +131,7 @@
                     </div>
                     <div class="col-6 mb-3">
                         <div class="border rounded p-2 stat-box">
-                            <div class="h2 text-success">${{ number_format($user->orders->sum('total_amount'), 2) }}</div>
+                            <div class="h2 text-success">₱{{ number_format($user->orders->sum('total'), 2) }}</div>
                             <small>Total Spent</small>
                         </div>
                     </div>
@@ -161,7 +161,7 @@
             </div>
             <div class="card-body">
                 <p><strong>{{ $user->cart->items->count() }}</strong> items in cart</p>
-                <p>Cart Total: <strong>${{ number_format($user->cart->total_amount, 2) }}</strong></p>
+                <p>Cart Total: <strong>₱{{ number_format($user->cart->total_amount, 2) }}</strong></p>
                 <button class="btn btn-sm btn-danger" onclick="confirmClearCart({{ $user->id }})">
                     <i class="fas fa-trash"></i> Clear Cart
                 </button>
@@ -201,7 +201,7 @@
                                      </td>
                                     <td>{{ $order->created_at->format('M d, Y') }}</td>
                                     <td>{{ $order->items->count() }} items</td>
-                                    <td>${{ number_format($order->total_amount, 2) }}</td>
+                                    <td>₱{{ number_format($order->total, 2) }}</td>
                                     <td>
                                         @php
                                             $statusColors = [
@@ -260,9 +260,9 @@
                                                     @foreach($order->items as $item)
                                                     <tr>
                                                         <td>{{ $item->product->name }}</td>
-                                                        <td>${{ number_format($item->price, 2) }}</td>
+                                                        <td>₱{{ number_format($item->price, 2) }}</td>
                                                         <td>{{ $item->quantity }}</td>
-                                                        <td>${{ number_format($item->price * $item->quantity, 2) }}</td>
+                                                        <td>₱{{ number_format($item->price * $item->quantity, 2) }}</td>
                                                     </tr>
                                                     @endforeach
                                                 </tbody>
@@ -315,7 +315,7 @@
                     foreach($user->orders->sortByDesc('created_at')->take(10) as $order) {
                         $activities[] = [
                             'type' => 'order',
-                            'message' => "Placed order #{$order->order_number} for $" . number_format($order->total_amount, 2),
+                            'message' => "Placed order #{$order->order_number} for ₱" . number_format($order->total, 2),
                             'date' => $order->created_at,
                             'status' => $order->status
                         ];

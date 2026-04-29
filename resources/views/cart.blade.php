@@ -53,7 +53,7 @@
                                                 </div>
                                             </td>
                                             <td class="px-6 py-4 text-center">
-                                                <span class="font-semibold text-gray-800">${{ number_format($item->product->price, 2) }}</span>
+                                                <span class="font-semibold text-gray-800">₱{{ number_format($item->product->price, 2) }}</span>
                                             </td>
                                             <td class="px-6 py-4">
                                                 <div class="flex items-center justify-center gap-2">
@@ -74,7 +74,7 @@
                                                 </p>
                                             </td>
                                             <td class="px-6 py-4 text-center">
-                                                <span class="item-subtotal font-bold text-purple-600">${{ number_format($item->quantity * $item->product->price, 2) }}</span>
+                                                <span class="item-subtotal font-bold text-purple-600">₱{{ number_format($item->quantity * $item->product->price, 2) }}</span>
                                             </td>
                                             <td class="px-6 py-4 text-center">
                                                 <button class="remove-item w-8 h-8 bg-red-100 rounded-full hover:bg-red-500 hover:text-white transition flex items-center justify-center mx-auto"
@@ -110,7 +110,7 @@
                         <div class="p-6 space-y-4">
                             <div class="flex justify-between items-center">
                                 <span class="text-gray-600">Subtotal</span>
-                                <span id="subtotal" class="font-semibold text-gray-800">${{ number_format($total ?? 0, 2) }}</span>
+                                <span id="subtotal" class="font-semibold text-gray-800">₱{{ number_format($total ?? 0, 2) }}</span>
                             </div>
                             
                             <div class="flex justify-between items-center">
@@ -126,14 +126,14 @@
                             @if(isset($discount) && $discount > 0)
                                 <div class="flex justify-between items-center text-green-600">
                                     <span>Discount</span>
-                                    <span>-${{ number_format($discount, 2) }}</span>
+                                    <span>-₱{{ number_format($discount, 2) }}</span>
                                 </div>
                             @endif
                             
                             <div class="border-t border-gray-200 pt-4">
                                 <div class="flex justify-between items-center">
                                     <span class="text-lg font-bold text-gray-900">Total</span>
-                                    <span id="total" class="text-2xl font-bold text-purple-600">${{ number_format($total ?? 0, 2) }}</span>
+                                    <span id="total" class="text-2xl font-bold text-purple-600">₱{{ number_format($total ?? 0, 2) }}</span>
                                 </div>
                             </div>
 
@@ -218,7 +218,7 @@
                             </div>
                             <div class="p-4">
                                 <h3 class="font-semibold text-gray-800 mb-1 line-clamp-1">{{ $product->name }}</h3>
-                                <p class="text-purple-600 font-bold text-lg">${{ number_format($product->price, 2) }}</p>
+                                <p class="text-purple-600 font-bold text-lg">₱{{ number_format($product->price, 2) }}</p>
                                 <button class="w-full mt-3 bg-gray-100 text-gray-700 py-2 rounded-lg font-semibold hover:bg-purple-600 hover:text-white transition add-to-cart"
                                         data-product-id="{{ $product->id }}">
                                     Add to Cart

@@ -23,7 +23,7 @@ class ReportController extends Controller
         // Daily sales
         $dailySales = Order::whereBetween('created_at', [$startDate, $endDate])
                            ->where('status', '!=', 'cancelled')
-                           ->select(DB::raw('DATE(created_at) as date'), DB::raw('SUM(total_amount) as total'))
+                           ->select(DB::raw('DATE(created_at) as date'), DB::raw('SUM(total) as total'))
                            ->groupBy('date')
                            ->orderBy('date', 'desc')
                            ->limit(30)
@@ -41,7 +41,7 @@ class ReportController extends Controller
         // Monthly stats
         $monthlyRevenue = Order::where('status', '!=', 'cancelled')
                                ->whereYear('created_at', now()->year)
-                               ->select(DB::raw('MONTH(created_at) as month'), DB::raw('SUM(total_amount) as total'))
+                               ->select(DB::raw('MONTH(created_at) as month'), DB::raw('SUM(total) as total'))
                                ->groupBy('month')
                                ->get();
         

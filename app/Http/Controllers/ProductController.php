@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Product;
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
@@ -94,4 +96,54 @@ class ProductController extends Controller
         
         return view('product-detail', compact('product', 'relatedProducts'));
     }
-}       
+
+    /**
+     * Show the form for creating a new product.
+     * (Admin only – protect with middleware)
+     */
+    public function create()
+    {
+        $categories = Category::all();
+        return view('admin.products.create', compact('categories'));
+    }
+
+    /**
+     * Store a newly created product in storage.
+     * (Admin only – protect with middleware)
+     */
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'name'        => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'price'       => 'required|numeric|min:0',
+            'stock'       => 'required|integer|min:0',
+            'category_id' => 'nullable|exists:categories,id',   // CHANGED: from required to nullable
+            'sku'         => 'nullable|string|unique:products,sku',
+            'is_active'   => 'sometimes|boolean',
+            'image'       => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'image_url'   => 'nullable|url',
+        ]);
+
+        // Handle uploaded image
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('products', 'public');
+            $validated['image_url'] = Storage::url($path);
+        } elseif ($request->filled('image_url')) {
+            $validated['image_url'] = $request->image_url;
+        }
+
+        // Remove 'image' key (not a database column)
+        unset($validated['image']);
+
+        // Set active status (default: true if not present)
+        $validated['is_active'] = $request->has('is_active');
+
+        // Create product
+        $product = Product::create($validated);
+
+        return redirect()
+            ->route('products.show', $product->id)
+            ->with('success', 'Product created successfully!');
+    }
+}

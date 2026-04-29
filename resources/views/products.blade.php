@@ -23,7 +23,7 @@
 
                 <!-- Filter Content -->
                 <div id="filterContent" class="hidden lg:block space-y-6">
-                    <!-- Categories -->
+                    <!-- Categories Only -->
                     <div class="bg-white rounded-xl shadow-sm p-6">
                         <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
                             <i class="fas fa-tags text-purple-600 mr-2"></i>
@@ -43,68 +43,6 @@
                                 </a>
                             @endforeach
                         </div>
-                    </div>
-
-                    <!-- Search -->
-                    <div class="bg-white rounded-xl shadow-sm p-6">
-                        <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
-                            <i class="fas fa-search text-purple-600 mr-2"></i>
-                            Search
-                        </h3>
-                        <form method="GET" action="{{ route('products.index') }}" class="relative">
-                            <input type="text" name="search" 
-                                   class="w-full px-4 py-2 pl-10 pr-4 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
-                                   placeholder="Search products..." value="{{ request('search') }}">
-                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
-                            @if(request('search'))
-                                <a href="{{ route('products.index') }}" class="absolute right-3 top-3 text-gray-400 hover:text-red-500">
-                                    <i class="fas fa-times"></i>
-                                </a>
-                            @endif
-                        </form>
-                    </div>
-
-                    <!-- Price Range -->
-                    <div class="bg-white rounded-xl shadow-sm p-6">
-                        <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
-                            <i class="fas fa-dollar-sign text-purple-600 mr-2"></i>
-                            Price Range
-                        </h3>
-                        <form method="GET" action="{{ route('products.index') }}">
-                            @if(request('category'))
-                                <input type="hidden" name="category" value="{{ request('category') }}">
-                            @endif
-                            @if(request('search'))
-                                <input type="hidden" name="search" value="{{ request('search') }}">
-                            @endif
-                            <div class="space-y-3">
-                                <div>
-                                    <label class="text-sm text-gray-600">Min Price</label>
-                                    <input type="number" name="min_price" 
-                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500"
-                                           placeholder="$0" value="{{ request('min_price') }}">
-                                </div>
-                                <div>
-                                    <label class="text-sm text-gray-600">Max Price</label>
-                                    <input type="number" name="max_price" 
-                                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-500"
-                                           placeholder="Any" value="{{ request('max_price') }}">
-                                </div>
-                                <button type="submit" class="w-full btn-gradient text-white py-2 rounded-lg">
-                                    Apply Filter
-                                </button>
-                                <a href="{{ route('products.index') }}" class="block text-center text-purple-600 hover:text-purple-700 text-sm">
-                                    Clear All Filters
-                                </a>
-                            </div>
-                        </form>
-                    </div>
-
-                    <!-- Promo Banner -->
-                    <div class="gradient-bg rounded-xl p-6 text-white text-center">
-                        <i class="fas fa-gem text-3xl mb-3"></i>
-                        <h4 class="font-bold text-lg mb-2">Premium Quality</h4>
-                        <p class="text-sm opacity-90">All products are carefully selected for you</p>
                     </div>
                 </div>
             </div>
@@ -196,9 +134,9 @@
                                     
                                     <div class="flex items-center justify-between mb-3">
                                         <div class="flex items-baseline gap-2">
-                                            <span class="text-2xl font-bold text-purple-600">${{ number_format($product->price, 2) }}</span>
+                                            <span class="text-2xl font-bold text-purple-600">₱{{ number_format($product->price, 2) }}</span>
                                             @if($product->old_price)
-                                                <span class="text-sm text-gray-400 line-through">${{ number_format($product->old_price, 2) }}</span>
+                                                <span class="text-sm text-gray-400 line-through">₱{{ number_format($product->old_price, 2) }}</span>
                                             @endif
                                         </div>
                                         @if($product->old_price)

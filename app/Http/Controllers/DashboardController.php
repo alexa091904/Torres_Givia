@@ -21,7 +21,7 @@ class DashboardController extends Controller
         
         // Check if orders table exists
         $hasOrdersTable = Schema::hasTable('orders');
-        $hasTotalColumn = $hasOrdersTable && Schema::hasColumn('orders', 'total_amount');
+        $hasTotalColumn = $hasOrdersTable && Schema::hasColumn('orders', 'total');
         $hasStatusColumn = $hasOrdersTable && Schema::hasColumn('orders', 'status');
         
         // Initialize variables with default values
@@ -39,7 +39,7 @@ class DashboardController extends Controller
                 if ($hasTotalColumn) {
                     $totalSpent = Order::where('user_id', $user->id)
                         ->where('status', '!=', 'cancelled')
-                        ->sum('total_amount');
+                        ->sum('total');
                 }
                 
                 // Get pending orders count (only if status column exists)
