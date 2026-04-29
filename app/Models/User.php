@@ -15,6 +15,15 @@ class User extends Authenticatable
     protected $fillable = [
         'name', 'email', 'password', 'role'
     ];
+
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+    ];
     
     //  NEW: Relationships added
     public function orders()

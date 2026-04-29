@@ -7,7 +7,7 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="bg-white rounded-xl shadow-lg overflow-hidden">
             <div class="p-6 border-b border-gray-200">
-                <h2 class="text-2xl font-bold text-gray-800">Addss New Product</h2>
+                <h2 class="text-2xl font-bold text-gray-800">Add New Product</h2>
             </div>
 
             <form method="POST" action="{{ route('products.store') }}" enctype="multipart/form-data">
@@ -24,9 +24,9 @@
 
                     <!-- Description -->
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
-                        <textarea name="description" rows="5" 
-                                  class="w-full rounded-lg border-gray-300">{{ old('description') }}</textarea>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Description *</label>
+                        <textarea name="description" rows="5" required
+                                  class="w-full rounded-lg border-gray-300 focus:border-purple-500 focus:ring-purple-500">{{ old('description') }}</textarea>
                         @error('description') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
 
@@ -48,15 +48,20 @@
 
                     <!-- Category -->
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
-                        <select name="category_id" class="w-full rounded-lg border-gray-300">
-                            <option value="">Select Category (optional)</option>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Category *</label>
+                        <select name="category_id" id="category_select" required class="w-full rounded-lg border-gray-300 focus:border-purple-500 focus:ring-purple-500">
+                            <option value="">Select Category</option>
                             @foreach($categories ?? [] as $category)
-                                <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>
+                                <option value="{{ $category->id }}" 
+                                        data-description="{{ $category->description }}"
+                                        data-slug="{{ $category->slug }}"
+                                        {{ old('category_id') == $category->id ? 'selected' : '' }}>
                                     {{ $category->name }}
                                 </option>
                             @endforeach
                         </select>
+                        <div id="category_hint" class="mt-2 text-xs text-gray-500 italic hidden"></div>
+                        @error('category_id') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
 
                     <!-- SKU (optional) -->
@@ -118,4 +123,30 @@
         box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
     }
 </style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const categorySelect = document.getElementById('category_select');
+        const categoryHint = document.getElementById('category_hint');
+
+        function updateCategoryHint() {
+            const selectedOption = categorySelect.options[categorySelect.selectedIndex];
+            const description = selectedOption.getAttribute('data-description');
+            
+            if (description) {
+                categoryHint.textContent = 'Hint: ' + description;
+                categoryHint.classList.remove('hidden');
+            } else {
+                categoryHint.classList.add('hidden');
+            }
+        }
+
+        categorySelect.addEventListener('change', updateCategoryHint);
+        
+        // Run on load if there's an old value
+        if (categorySelect.value) {
+            updateCategoryHint();
+        }
+    });
+</script>
 @endsection

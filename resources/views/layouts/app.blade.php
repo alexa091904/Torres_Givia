@@ -391,11 +391,7 @@
                     <a href="{{ route('profile') }}" class="nav-item px-3 md:px-4 py-2 text-sm md:text-base text-gray-700 hover:text-purple-600 transition whitespace-nowrap {{ request()->routeIs('profile') ? 'active' : '' }}">
                         <i class="fas fa-user mr-2"></i>Profile
                     </a>
-                    @if(Auth::user()->role === 'admin')
-                        <a href="{{ route('admin.dashboard') }}" class="nav-item px-3 md:px-4 py-2 text-sm md:text-base text-orange-600 hover:text-orange-700 transition whitespace-nowrap">
-                            <i class="fas fa-crown mr-2"></i>Admin
-                        </a>
-                    @endif
+
                 </div>
                 
                 <!-- Mobile Search -->

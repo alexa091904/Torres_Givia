@@ -115,10 +115,10 @@ class ProductController extends Controller
     {
         $validated = $request->validate([
             'name'        => 'required|string|max:255',
-            'description' => 'nullable|string',
+            'description' => 'required|string',
             'price'       => 'required|numeric|min:0',
             'stock'       => 'required|integer|min:0',
-            'category_id' => 'nullable|exists:categories,id',   // CHANGED: from required to nullable
+            'category_id' => 'required|exists:categories,id',
             'sku'         => 'nullable|string|unique:products,sku',
             'is_active'   => 'sometimes|boolean',
             'image'       => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
